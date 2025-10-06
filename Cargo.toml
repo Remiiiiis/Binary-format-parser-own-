@@ -1,0 +1,36 @@
+[package]
+name = "binary-format-parser"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Парсер собственного бинарного формата с проверкой CRC и обработкой ошибок"
+license = "MIT"
+repository = "https://github.com/yourusername/binary-format-parser"
+keywords = ["parser", "binary", "format", "crc", "nom", "bitvec"]
+categories = ["parsing", "encoding"]
+
+[dependencies]
+nom = "7.1"
+bitvec = "1.0"
+crc = "3.0"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+hex = "0.4"
+byteorder = "1.4"
+log = "0.4"
+env_logger = "0.10"
+
+[dev-dependencies]
+criterion = "0.5"
+proptest = "1.0"
+tempfile = "3.0"
+
+[[bench]]
+name = "parser_benchmarks"
+harness = false
+
+[features]
+default = ["std"]
+std = []
+no-std = []
